@@ -1,0 +1,27 @@
+{
+  "name": "cloudflare-lab",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "preinstall": "npx only-allow pnpm",
+    "lint": "oxlint --deny-warnings .",
+    "lint:fix": "oxlint --deny-warnings . --fix",
+    "fmt": "oxfmt --write .",
+    "fmt:check": "oxfmt --check .",
+    "typegen": "pnpm -r run cf-typegen",
+    "typecheck": "pnpm -r run typecheck",
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "deploy:dry-run": "pnpm -r run deploy:dry-run"
+  },
+  "devDependencies": {
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
+    "typescript": "7.0.2"
+  },
+  "engines": {
+    "node": "26"
+  },
+  "packageManager": "pnpm@12.28.0"
+}

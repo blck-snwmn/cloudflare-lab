@@ -1,0 +1,35 @@
+{
+  "name": "@cloudflare-lab/spa-api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "cf-typegen": "cf workers types",
+    "typecheck": "tsc -b",
+    "build": "vite build",
+    "test": "pnpm run test:api && pnpm run test:routing",
+    "test:api": "vitest run --config vitest.api.config.ts",
+    "test:routing": "pnpm run test:routing:worker-first && pnpm run test:routing:assets-first",
+    "test:routing:worker-first": "vite build && vitest run --config vitest.routing.config.ts --project worker-first",
+    "test:routing:assets-first": "vite build --mode assets-first && vitest run --config vitest.routing.config.ts --project assets-first",
+    "deploy": "pnpm run build && cf deploy --prebuilt --mode production",
+    "deploy:dry-run": "pnpm run build && cf deploy --prebuilt --dry-run --mode production"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.0",
+    "@cloudflare/vitest-plugin": "1.11.0",
+    "@types/node": "26.6.11",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "cf": "1.0.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.2",
+    "vitest": "5.1.2"
+  }
+}

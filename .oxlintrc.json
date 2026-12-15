@@ -1,0 +1,19 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["import", "promise", "react", "typescript", "unicorn", "vitest"],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "no-non-null-assertion": "error",
+    "react/react-in-jsx-scope": "off",
+    "import/no-duplicates": "error"
+  },
+  "ignorePatterns": ["**/node_modules", "**/dist", "**/dist-*", "**/.cloudflare", "**/*.d.ts"]
+}
