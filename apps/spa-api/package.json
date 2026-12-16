@@ -1,7 +1,7 @@
 {
   "type": "module",
   "scripts": {
-    "test": "vitest run",
+    "test": "vite build && vitest run",
     "deploy:dry-run": "cf deploy --dry-run"
   },
   "devDependencies": {
