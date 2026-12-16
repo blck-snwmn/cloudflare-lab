@@ -1,13 +1,8 @@
 {
   "compilerOptions": {
     "noEmit": true,
-    "lib": [
-      "ES2022",
-      "DOM"
-    ],
+    "lib": ["ES2022", "DOM"],
     "jsx": "react-jsx"
   },
-  "include": [
-    "src/client"
-  ]
+  "include": ["src/client"]
 }

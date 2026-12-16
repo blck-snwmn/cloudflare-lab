@@ -1,13 +1,8 @@
 {
   "compilerOptions": {
     "noEmit": true,
-    "lib": [
-      "ESNext"
-    ],
+    "lib": ["ESNext"],
     "skipLibCheck": true
   },
-  "include": [
-    "*.ts",
-    "test/routing"
-  ]
+  "include": ["*.ts", "test/routing"]
 }
