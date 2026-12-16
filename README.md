@@ -1,20 +1,20 @@
 # cloudflare-lab
 
-Cloudflare Workers の機能を試すためのリポジトリ。`apps/` の下に、試すことごとに 1 つずつアプリを置く。
+A repository for trying out Cloudflare Workers features. Each experiment gets its own app under `apps/`.
 
-| アプリ                       | 試すこと                                                                       |
-| ---------------------------- | ------------------------------------------------------------------------------ |
-| [apps/spa-api](apps/spa-api) | SPA と API を 1 つの Worker で配り、`run_worker_first` で API を Worker に回す |
+| App                          | What it tries                                                                                  |
+| ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| [apps/spa-api](apps/spa-api) | Serve an SPA and an API from one Worker, routing the API to the Worker with `run_worker_first` |
 
-## 前提
+## Requirements
 
-- Node.js 26、pnpm（`packageManager` で版を固定）
-- Cloudflare の設定は各アプリの `cloudflare.config.ts`、CLI は `cf`
-- lint は oxlint、整形は oxfmt
+- Node.js 26 and pnpm (the version is pinned by `packageManager`)
+- Cloudflare settings live in each app's `cloudflare.config.ts`; the CLI is `cf`
+- Linting with oxlint, formatting with oxfmt
 
 ```sh
 pnpm install
-pnpm run typegen      # 各アプリの .cloudflare/types を生成（lint と typecheck の前に必要）
+pnpm run typegen      # Generate each app's .cloudflare/types (needed before lint and typecheck)
 pnpm run lint
 pnpm run typecheck
 pnpm run fmt:check
@@ -22,21 +22,21 @@ pnpm run test
 pnpm run deploy:dry-run
 ```
 
-## アプリ共通のルール
+## Rules for every app
 
-ライブラリの更新は Renovate が出す。更新 PR を CI だけで判断できるよう、どのアプリも次を守る。
+Library updates come from Renovate. So that an update PR can be judged by CI alone, every app follows these rules.
 
-1. **API は workerd の中でテストする。** `@cloudflare/vitest-plugin` の `cloudflareTest({ config: true })` で、`cloudflare.config.ts` の Worker をそのまま動かす（`vitest.api.config.ts`）。
-2. **配信のふるまい（静的アセットと Worker の振り分け）はビルドしてから確かめる。** `vite build` の出力を `vite preview`（ローカルの workerd）で立て、HTTP で叩く（`vitest.routing.config.ts`）。Vitest の中ではアセットの振り分けが再現されないため。
-3. **`deploy:dry-run` を CI で通す。** 認証情報なしで、デプロイ時の検査までを確かめる。
-4. 各アプリの `package.json` に `cf-typegen`・`typecheck`・`build`・`test`・`deploy:dry-run` を置く。ルートの CI は `pnpm -r` でそれらを順に呼ぶので、アプリを足せば CI にも入る。
+1. **Test the API inside workerd.** Use `cloudflareTest({ config: true })` from `@cloudflare/vitest-plugin` to run the Worker defined in `cloudflare.config.ts` as is (`vitest.api.config.ts`).
+2. **Test serving behavior (routing between static assets and the Worker) after a build.** Serve the `vite build` output with `vite preview` (local workerd) and send HTTP requests to it (`vitest.routing.config.ts`). Asset routing is not reproduced inside Vitest.
+3. **Run `deploy:dry-run` in CI.** It runs the deploy-time checks without credentials.
+4. Each app's `package.json` provides `cf-typegen`, `typecheck`, `build`, `test` and `deploy:dry-run`. The root CI calls them with `pnpm -r`, so a new app is picked up by CI automatically.
 
-## 依存の更新
+## Dependency updates
 
-- `renovate.json` は `local>blck-snwmn/renovate-config` を継承する（lockfile maintenance は無効のまま）。
-- `pnpm-workspace.yaml` の `minimumReleaseAge` で、公開から 7 日たっていない版は入れない。
-- GitHub Actions は SHA で固定する（`actions-security.yml` の pinact と zizmor で確認）。
+- `renovate.json` extends `local>blck-snwmn/renovate-config` (lockfile maintenance stays disabled).
+- `minimumReleaseAge` in `pnpm-workspace.yaml` keeps out versions published less than 7 days ago.
+- GitHub Actions are pinned by SHA (checked by pinact and zizmor in `actions-security.yml`).
 
-## デプロイ
+## Deployment
 
-本番のデプロイは Cloudflare の Workers Builds（ダッシュボードでこのリポジトリをつなぐ）を想定している。CI からはデプロイしない。
+Production deploys are meant to go through Cloudflare Workers Builds (connect this repository in the dashboard). CI does not deploy.

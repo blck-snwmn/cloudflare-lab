@@ -1,6 +1,6 @@
 # spa-api
 
-React の SPA（`/` と `/items` の 2 画面）と、Worker の API（`GET /api/hello`・`GET /api/items`）を 1 つの Worker で配る。`run_worker_first` で API へのリクエストを Worker に先に回す。
+Serves a React SPA (two screens, `/` and `/items`) and a Worker API (`GET /api/hello` and `GET /api/items`) from one Worker. `run_worker_first` sends API requests to the Worker before the static assets are matched.
 
 ```ts
 // cloudflare.config.ts
@@ -10,25 +10,25 @@ assets: {
 },
 ```
 
-`/api/docs/*` は除外しているので、`public/api/docs/openapi.json` は静的ファイルとしてそのまま配られる。
+`/api/docs/*` is excluded, so `public/api/docs/openapi.json` is served as a static file.
 
-## テストで確かめていること
+## What the tests check
 
-`pnpm run test:api`（`@cloudflare/vitest-plugin` で workerd の中から叩く）
+`pnpm run test:api` (requests from inside workerd via `@cloudflare/vitest-plugin`)
 
-- `/api/hello`・`/api/items` が JSON を返す
-- 知らない `/api` のパスは JSON の 404、GET 以外は 405
+- `/api/hello` and `/api/items` return JSON
+- An unknown `/api` path returns a JSON 404, and methods other than GET return 405
 
-`pnpm run test:routing`（`vite build` の出力を `vite preview` で立て、HTTP で叩く）
+`pnpm run test:routing` (serves the `vite build` output with `vite preview` and sends HTTP requests)
 
-`Sec-Fetch-Mode: navigate`（アドレスバーで開いた・再読み込みした）と `cors`（ページ内の `fetch()`）の両方で、次が同じになることを確かめる。Worker は JSON しか返さないので、本文でどちらが返したかが分かる。
+Each case is checked with both `Sec-Fetch-Mode: navigate` (opened from the address bar or reloaded) and `cors` (a `fetch()` from the page), and the result is the same for both. The Worker only returns JSON, so the body shows which side answered.
 
-| リクエスト               | 返るもの                             |
-| ------------------------ | ------------------------------------ |
-| `/`、`/items`            | index.html                           |
-| `/api/hello`             | Worker の JSON                       |
-| `/api/unknown`           | Worker の 404                        |
-| `/api/docs/openapi.json` | 静的ファイル                         |
-| `/api/docs/missing.json` | index.html（Worker の 404 ではない） |
+| Request                  | Response                          |
+| ------------------------ | --------------------------------- |
+| `/`, `/items`            | index.html                        |
+| `/api/hello`             | JSON from the Worker              |
+| `/api/unknown`           | 404 from the Worker               |
+| `/api/docs/openapi.json` | Static file                       |
+| `/api/docs/missing.json` | index.html (not the Worker's 404) |
 
-Node の `fetch()` は `Sec-Fetch-Mode` を `cors` に固定するので、テストは `node:http` で送っている。
+Node's `fetch()` always sends `Sec-Fetch-Mode: cors`, so the tests send requests with `node:http`.
