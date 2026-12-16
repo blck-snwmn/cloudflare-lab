@@ -1,6 +1,6 @@
 import { exports } from "cloudflare:workers";
 import { describe, expect, it } from "vitest";
-import { HANDLED_BY_HEADER, HANDLED_BY_WORKER, type Item } from "../../src/shared/api";
+import type { Item } from "../../src/shared/api";
 
 // The entry Worker's default export. cloudflare.config.ts names the entrypoint
 // by path, so its type is not inferred and may be undefined.
@@ -17,7 +17,7 @@ describe("API (in workerd)", () => {
   it("GET /api/hello greets the world by default", async () => {
     const res = await request("/api/hello");
     expect(res.status).toBe(200);
-    expect(res.headers.get(HANDLED_BY_HEADER)).toBe(HANDLED_BY_WORKER);
+    expect(res.headers.get("content-type")).toBe("application/json");
     expect(await res.json()).toEqual({ message: "Hello, world!" });
   });
 

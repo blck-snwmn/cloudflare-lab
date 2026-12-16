@@ -1,42 +1,27 @@
-import { HANDLED_BY_HEADER, HANDLED_BY_WORKER } from "../shared/api";
 import { ITEMS } from "./items";
 
-function json(body: unknown, init?: ResponseInit): Response {
-  const response = Response.json(body, init);
-  response.headers.set(HANDLED_BY_HEADER, HANDLED_BY_WORKER);
-  return response;
-}
-
-function handleApi(request: Request, url: URL): Response {
-  if (request.method !== "GET") {
-    return json({ error: "method not allowed" }, { status: 405, headers: { allow: "GET" } });
-  }
-
-  switch (url.pathname) {
-    case "/api/hello": {
-      const name = url.searchParams.get("name") ?? "world";
-      return json({ message: `Hello, ${name}!` });
-    }
-    case "/api/items":
-      return json({ items: ITEMS });
-    default:
-      return json({ error: "not found" }, { status: 404 });
-  }
-}
-
+// runWorkerFirst sends /api/* (except /api/docs/*) here. Everything else is
+// served by the static assets, so this Worker only answers the API.
 export default {
-  async fetch(request, env) {
+  fetch(request) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api" || url.pathname.startsWith("/api/")) {
-      return handleApi(request, url);
+    if (request.method !== "GET") {
+      return Response.json(
+        { error: "method not allowed" },
+        { status: 405, headers: { allow: "GET" } },
+      );
     }
 
-    // Anything else that reaches the Worker belongs to the SPA. Hand it back
-    // to the asset layer, which serves index.html for client routes.
-    const asset = await env.ASSETS.fetch(request);
-    const response = new Response(asset.body, asset);
-    response.headers.set(HANDLED_BY_HEADER, HANDLED_BY_WORKER);
-    return response;
+    switch (url.pathname) {
+      case "/api/hello": {
+        const name = url.searchParams.get("name") ?? "world";
+        return Response.json({ message: `Hello, ${name}!` });
+      }
+      case "/api/items":
+        return Response.json({ items: ITEMS });
+      default:
+        return Response.json({ error: "not found" }, { status: 404 });
+    }
   },
 } satisfies ExportedHandler<Cloudflare.Env>;

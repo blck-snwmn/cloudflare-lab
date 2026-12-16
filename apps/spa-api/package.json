@@ -10,9 +10,7 @@
     "build": "vite build",
     "test": "pnpm run test:api && pnpm run test:routing",
     "test:api": "vitest run --config vitest.api.config.ts",
-    "test:routing": "pnpm run test:routing:worker-first && pnpm run test:routing:assets-first",
-    "test:routing:worker-first": "vite build && vitest run --config vitest.routing.config.ts --project worker-first",
-    "test:routing:assets-first": "vite build --mode assets-first && vitest run --config vitest.routing.config.ts --project assets-first",
+    "test:routing": "vite build && vitest run --config vitest.routing.config.ts",
     "deploy": "pnpm run build && cf deploy --prebuilt --mode production",
     "deploy:dry-run": "pnpm run build && cf deploy --prebuilt --dry-run --mode production"
   },

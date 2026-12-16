@@ -1,6 +1,5 @@
 import { request } from "node:http";
 import { inject } from "vitest";
-import { HANDLED_BY_HEADER } from "../../src/shared/api";
 
 /**
  * `navigate` is what a browser sends when the address bar is used (direct
@@ -11,8 +10,6 @@ export type FetchMode = "navigate" | "cors";
 export interface RoutedResponse {
   status: number;
   contentType: string;
-  /** Whether the Worker produced the response (it sets x-handled-by). */
-  handledByWorker: boolean;
   body: string;
 }
 
@@ -32,7 +29,6 @@ export function get(path: string, mode: FetchMode): Promise<RoutedResponse> {
         resolve({
           status: res.statusCode ?? 0,
           contentType: res.headers["content-type"] ?? "",
-          handledByWorker: res.headers[HANDLED_BY_HEADER] !== undefined,
           body: Buffer.concat(chunks).toString("utf8"),
         });
       });
@@ -42,6 +38,7 @@ export function get(path: string, mode: FetchMode): Promise<RoutedResponse> {
   });
 }
 
+/** The SPA shell, served by the asset layer. The Worker never returns HTML. */
 export function isIndexHtml(response: RoutedResponse): boolean {
   return response.contentType.startsWith("text/html") && response.body.includes('<div id="root">');
 }
