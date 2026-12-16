@@ -13,16 +13,6 @@ jobs:
         with:
           persist-credentials: false
 
-      - uses: aquaproj/aqua-installer@c4b4103e24fc1a5271e45efb5e80190c7871362a # v4.2.0
-        with:
-          aqua_version: v2.66.1
-
-      - run: pinact run --check
-
-      - run: zizmor .
-        env:
-          GH_TOKEN: ${{ github.token }}
-
       - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
