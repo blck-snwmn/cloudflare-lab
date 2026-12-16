@@ -1,15 +1,19 @@
 {
   "type": "module",
   "scripts": {
+    "typecheck": "cf workers types && tsc -b",
     "test": "vite build && vitest run",
     "deploy:dry-run": "cf deploy --dry-run"
   },
   "devDependencies": {
     "@cloudflare/vite-plugin": "2.0.1",
     "@cloudflare/vitest-plugin": "1.11.1",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "cf": "1.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "typescript": "7.0.2",
     "vite": "8.4.2",
     "vitest": "5.1.2"
   }

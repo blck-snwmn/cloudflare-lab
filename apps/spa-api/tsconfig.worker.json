@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "noEmit": true,
+    "lib": [
+      "ESNext"
+    ],
+    "types": [
+      "./.cloudflare/types/index.d.ts"
+    ]
+  },
+  "include": [
+    "src/worker",
+    "test/api"
+  ]
+}

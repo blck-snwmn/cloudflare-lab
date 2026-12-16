@@ -2,7 +2,13 @@ import { exports } from "cloudflare:workers";
 import { expect, it } from "vitest";
 
 async function get(path: string): Promise<Response> {
-  return exports.default.fetch(new Request(new URL(path, "https://example.com")));
+  // The type of the default export is not inferred from the entrypoint path
+  // in cloudflare.config.ts, so it may be undefined.
+  const worker = exports.default;
+  if (worker === undefined) {
+    throw new Error("the Worker has no default export");
+  }
+  return worker.fetch(new Request(new URL(path, "https://example.com")));
 }
 
 it("GET /api/hello returns a greeting", async () => {
