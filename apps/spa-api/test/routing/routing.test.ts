@@ -53,16 +53,4 @@ describe.each(["navigate", "cors"])("Sec-Fetch-Mode: %s", (mode) => {
     expect(res.status).toBe(404);
     expect(JSON.parse(res.body)).toEqual({ error: "not found" });
   });
-
-  it("serves a file under /api/docs/ from the assets", async () => {
-    const res = await get("/api/docs/openapi.json", mode);
-    expect(res.status).toBe(200);
-    expect(JSON.parse(res.body)).toMatchObject({ openapi: "3.1.0" });
-  });
-
-  it("does not send a missing file under /api/docs/ to the Worker", async () => {
-    const res = await get("/api/docs/missing.json", mode);
-    expect(res.status).toBe(200);
-    expect(res.body).toContain(indexHtml);
-  });
 });
