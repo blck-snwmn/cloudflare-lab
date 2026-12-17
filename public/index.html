@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>run_worker_first probe</title>
+  </head>
+  <body>
+    <h1 id="title">SPA SHELL</h1>
+    <button id="call">Call API</button>
+    <p id="result"></p>
+    <script>
+      document.getElementById("call").addEventListener("click", async () => {
+        const res = await fetch("/api/hello");
+        const body = await res.json();
+        document.getElementById("result").textContent = body.message;
+      });
+    </script>
+  </body>
+</html>

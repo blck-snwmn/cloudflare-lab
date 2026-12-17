@@ -1,0 +1,41 @@
+name: probe-browser-test
+
+on:
+  push:
+    branches: [claude/project-thread-012vp9]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm exec playwright --version
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Browser test with run_worker_first
+        run: pnpm test
+      - name: Negative control without run_worker_first (must fail on /api navigations)
+        run: |
+          set +e
+          pnpm test:negative
+          code=$?
+          set -e
+          echo "negative run exit code: $code"
+          if [ "$code" -eq 0 ]; then
+            echo "Expected the negative control to fail, but it passed."
+            exit 1
+          fi
+          node scripts/check-negative.mjs
