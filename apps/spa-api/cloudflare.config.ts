@@ -7,6 +7,7 @@ export default defineConfig({
     entrypoint: "src/index.ts",
     assets: {
       notFoundHandling: "single-page-application",
+      runWorkerFirst: ["/api/*"],
     },
   },
 });
