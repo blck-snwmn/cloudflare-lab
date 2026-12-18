@@ -15,7 +15,7 @@ Worker runs. `fetch()` calls still reach the Worker either way.
 
 ```sh
 pnpm install
-pnpm dev       # cf dev
-pnpm test      # cf build, then browser tests against the build output
-pnpm deploy    # cf deploy (manual; CI does not deploy)
+pnpm run dev     # cf dev
+pnpm test        # cf build, then browser tests against the build output
+pnpm run deploy  # cf deploy (manual; CI does not deploy)
 ```
