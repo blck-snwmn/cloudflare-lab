@@ -1,0 +1,63 @@
+{
+  "plugins": [
+    "promise",
+    "import",
+    "react",
+    "typescript",
+    "unicorn",
+    "node"
+  ],
+  "options": {
+    "typeAware": true,
+    "typeCheck": true
+  },
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn",
+    "perf": "warn"
+  },
+  "rules": {
+    "no-console": [
+      "warn",
+      {
+        "allow": [
+          "warn",
+          "error",
+          "info"
+        ]
+      }
+    ],
+    "typescript/no-explicit-any": "warn",
+    "typescript/no-unused-vars": [
+      "error",
+      {
+        "argsIgnorePattern": "^_",
+        "varsIgnorePattern": "^_"
+      }
+    ],
+    "react/jsx-no-target-blank": "error",
+    "react/react-in-jsx-scope": "off",
+    "import/no-duplicates": "error",
+    "eslint/max-lines-per-function": "off",
+    "eslint/max-nested-callbacks": [
+      "error",
+      {
+        "max": 20
+      }
+    ],
+    "eslint/max-depth": [
+      "warn",
+      {
+        "max": 10
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    "build",
+    "coverage",
+    "*.min.js",
+    "*.d.ts"
+  ]
+}
